@@ -40,21 +40,23 @@ export async function suggestRelevantJobs(
   return suggestRelevantJobsFlow(input);
 }
 
-const jobScanner = ai.defineTool({
-  name: 'jobScanner',
-  description: 'Scans job sites and returns relevant job postings based on the provided keywords.',
-  inputSchema: z.object({
-    keywords: z.string().describe('Keywords to search for in job postings.'),
-  }),
-  outputSchema: z.array(
-    z.object({
-      title: z.string().describe('The title of the job.'),
-      company: z.string().describe('The company offering the job.'),
-      location: z.string().describe('The location of the job.'),
-      description: z.string().describe('A brief description of the job.'),
-      link: z.string().url().describe('A link to the job posting.'),
-    })
-  ),
+const jobScanner = ai.defineTool(
+  {
+    name: 'jobScanner',
+    description: 'Scans job sites and returns relevant job postings based on the provided keywords.',
+    inputSchema: z.object({
+      keywords: z.string().describe('Keywords to search for in job postings.'),
+    }),
+    outputSchema: z.array(
+      z.object({
+        title: z.string().describe('The title of the job.'),
+        company: z.string().describe('The company offering the job.'),
+        location: z.string().describe('The location of the job.'),
+        description: z.string().describe('A brief description of the job.'),
+        link: z.string().url().describe('A link to the job posting.'),
+      })
+    ),
+  },
   async (input) => {
     // Placeholder implementation for job scanning.
     // In a real application, this would involve scraping job sites or using a job search API.
@@ -75,8 +77,8 @@ const jobScanner = ai.defineTool({
         link: 'https://www.amazon.com/jobs',
       },
     ];
-  },
-});
+  }
+);
 
 const prompt = ai.definePrompt({
   name: 'suggestRelevantJobsPrompt',
